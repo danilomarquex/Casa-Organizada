@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Relatório mensal</h1>
+<p class="page-subtitle">Selecione o mês para visualizar o resumo.</p>
+
+<form method="get" action="{{ url_for('relatorio') }}" class="search-bar">
+  <div class="field field-inline">
+    <label for="mes">Mês</label>
+    <input id="mes" name="mes" type="month" value="{{ mes }}">
+  </div>
+  <div class="search-actions">
+    <button type="submit" class="btn btn-secondary">Filtrar</button>
+  </div>
+</form>
+
+<div class="grid-cards">
+  <div class="card stat-card">
+    <div class="stat-label">Total de atendimentos</div>
+    <div class="stat-value">{{ total_atend }}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">Famílias atendidas</div>
+    <div class="stat-value">{{ familias_atend }}</div>
+  </div>
+</div>
+
+<h2 class="section-title">Quantidade por tipo</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Registros</th>
+        <th>Quantidade total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if por_tipo and por_tipo|length > 0 %}
+        {% for p in por_tipo %}
+        <tr>
+          <td>{{ p['tipo'] }}</td>
+          <td>{{ p['c'] }}</td>
+          <td>{{ p['qtd'] or 0 }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="3" class="empty-row">Nenhum atendimento neste mês.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Registrar atendimento</h1>
+<p class="page-subtitle">Família: <strong>{{ familia['responsavel'] }}</strong></p>
+
+<div class="card form-card">
+  <form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% set f = form if form else None %}
+    <div class="field">
+      <label for="data">Data *</label>
+      <input id="data" name="data" type="date" required value="{{ f['data'] if f else '' }}">
+    </div>
+    <div class="field">
+      <label for="tipo">Tipo *</label>
+      <input id="tipo" name="tipo" type="text" required value="{{ f['tipo'] if f else '' }}" placeholder="Ex.: Cesta básica, Roupa, Higiene">
+    </div>
+    <div class="field">
+      <label for="itens">Itens</label>
+      <input id="itens" name="itens" type="text" value="{{ f['itens'] if f else '' }}" placeholder="Descrição dos itens">
+    </div>
+    <div class="field">
+      <label for="quantidade">Quantidade *</label>
+      <input id="quantidade" name="quantidade" type="number" min="1" required value="{{ f['quantidade'] if f else '1' }}">
+    </div>
+    <div class="actions-row">
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a class="btn btn-secondary" href="{{ url_for('historico', fid=familia['id']) }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

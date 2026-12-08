@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Histórico de atendimentos</h1>
+    <p class="page-subtitle">Família: <strong>{{ familia['responsavel'] }}</strong></p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('atendimento_novo', fid=familia['id']) }}">Registrar atendimento</a>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Tipo</th>
+        <th>Itens</th>
+        <th>Quantidade</th>
+        <th>Registrado por</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if atendimentos and atendimentos|length > 0 %}
+        {% for a in atendimentos %}
+        <tr>
+          <td>{{ a['data'] }}</td>
+          <td>{{ a['tipo'] }}</td>
+          <td>{{ a['itens'] or '-' }}</td>
+          <td>{{ a['quantidade'] }}</td>
+          <td>{{ a['usuario_nome'] }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="5" class="empty-row">Nenhum atendimento registrado.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+<div class="section-actions">
+  <a class="btn btn-secondary" href="{{ url_for('familias') }}">Voltar para famílias</a>
+</div>
+{% endblock %}

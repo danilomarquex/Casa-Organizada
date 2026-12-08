@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Painel</h1>
+<p class="page-subtitle">Resumo rápido do sistema.</p>
+
+<div class="grid-cards">
+  <div class="card stat-card">
+    <div class="stat-label">Total de famílias</div>
+    <div class="stat-value">{{ total_familias }}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">Atendimentos no mês ({{ mes_atual }})</div>
+    <div class="stat-value">{{ total_atend_mes }}</div>
+  </div>
+</div>
+
+<div class="section-actions">
+  <a class="btn btn-primary" href="{{ url_for('familias') }}">Ver famílias</a>
+  {% if session.get('perfil') == 'coordenador' %}
+  <a class="btn btn-secondary" href="{{ url_for('relatorio') }}">Ver relatório mensal</a>
+  {% endif %}
+</div>
+{% endblock %}
