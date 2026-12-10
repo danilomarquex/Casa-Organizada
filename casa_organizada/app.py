@@ -91,17 +91,23 @@ def seed_db():
 
 
 def ensure_db():
-    first_time = not os.path.exists(DATABASE)
-    db = get_db()
+    try:
+        db = get_db()
+    except RuntimeError:
+        with app.app_context():
+            db = get_db()
+            init_db()
+            seed_db()
+            db = g.pop('db', None)
+            if db is not None:
+                db.close()
+        return
     init_db()
-    if first_time or True:
-        seed_db()
+    seed_db()
 
 
 @app.before_request
 def before_request():
-    ensure_db()
-    # csrf token
     if 'csrf_token' not in session:
         session['csrf_token'] = secrets.token_hex(16)
 
@@ -203,8 +209,11 @@ def familias():
     return render_template('familias.html', familias=rows, q=q)
 
 
+TIPOS_ATENDIMENTO = ['Cesta básica', 'Roupas', 'Higiene', 'Outros']
+
+
 @app.route('/familias/nova', methods=['GET', 'POST'])
-@coordenador_required
+@login_required
 def familia_nova():
     if request.method == 'POST':
         check_csrf()
@@ -292,8 +301,15 @@ def atendimento_novo(fid):
         erros = []
         if not data_at:
             erros.append('Informe a data do atendimento.')
+        else:
+            try:
+                datetime.strptime(data_at, '%Y-%m-%d')
+            except ValueError:
+                erros.append('Informe uma data válida (AAAA-MM-DD).')
         if not tipo:
             erros.append('Informe o tipo de atendimento.')
+        elif tipo not in TIPOS_ATENDIMENTO:
+            erros.append('Selecione um tipo de atendimento válido.')
         try:
             quantidade = int(quantidade_raw) if quantidade_raw else 1
         except ValueError:
@@ -303,7 +319,7 @@ def atendimento_novo(fid):
         if erros:
             for e in erros:
                 flash(e, 'erro')
-            return render_template('atendimento_form.html', familia=fam,
+            return render_template('atendimento_form.html', familia=fam, tipos=TIPOS_ATENDIMENTO,
                                    form={'data': data_at, 'tipo': tipo, 'itens': itens, 'quantidade': quantidade_raw or '1'})
         db.execute(
             "INSERT INTO atendimentos (familia_id, usuario_id, data, tipo, itens, quantidade) VALUES (?, ?, ?, ?, ?, ?)",
@@ -312,7 +328,7 @@ def atendimento_novo(fid):
         db.commit()
         flash('Atendimento registrado com sucesso.', 'sucesso')
         return redirect(url_for('historico', fid=fid))
-    return render_template('atendimento_form.html', familia=fam, form=None)
+    return render_template('atendimento_form.html', familia=fam, tipos=TIPOS_ATENDIMENTO, form=None)
 
 
 @app.route('/familias/<int:fid>/historico')
@@ -364,4 +380,5 @@ def forbidden(e):
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    ensure_db()
+    app.run(debug=False, host='127.0.0.1', port=5000)

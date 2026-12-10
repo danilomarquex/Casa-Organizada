@@ -13,7 +13,12 @@
     </div>
     <div class="field">
       <label for="tipo">Tipo *</label>
-      <input id="tipo" name="tipo" type="text" required value="{{ f['tipo'] if f else '' }}" placeholder="Ex.: Cesta básica, Roupa, Higiene">
+      <select id="tipo" name="tipo" required>
+        <option value="">Selecione</option>
+        {% for t in tipos %}
+        <option value="{{ t }}" {% if f and f['tipo'] == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
     </div>
     <div class="field">
       <label for="itens">Itens</label>

@@ -110,12 +110,11 @@ def test_registro_atendimento(client):
     rv = client.post('/familias/1/atendimentos/novo', data={
         'csrf_token': token,
         'data': '2026-12-07',
-        'tipo': 'Cesta bÃ¡sica',
-        'itens': 'Arroz, feijÃ£o',
+        'tipo': 'Cesta básica',
+        'itens': 'Arroz, feijão',
         'quantidade': '1'
     }, follow_redirects=True)
     assert rv.status_code == 200
-    # should be in historico
     assert b'Cesta' in rv.data
 
 
@@ -124,6 +123,21 @@ def test_historico_familia(client):
     rv = client.get('/familias/1/historico', follow_redirects=True)
     assert rv.status_code == 200
     assert b'Hist' in rv.data  # Historico
+
+
+def test_voluntario_pode_cadastrar_familia(client):
+    login(client, 'voluntario@casaorganizada.org', '123456')
+    token = get_csrf(client, '/familias/nova')
+    rv = client.post('/familias/nova', data={
+        'csrf_token': token,
+        'responsavel': 'Familia Voluntario',
+        'contato': '',
+        'bairro': 'Teste',
+        'num_membros': '2',
+        'observacoes': ''
+    }, follow_redirects=True)
+    assert rv.status_code == 200
+    assert 'Familia Voluntario'.encode('utf-8') in rv.data
 
 
 def test_voluntario_nao_acessa_relatorio_403(client):
