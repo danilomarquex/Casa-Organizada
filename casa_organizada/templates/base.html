@@ -12,7 +12,6 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">Casa Organizada</div>
       {% if session.get('user_id') %}
       <nav class="nav">
         <a href="{{ url_for('painel') }}">Painel</a>
@@ -21,6 +20,7 @@
         <a href="{{ url_for('relatorio') }}">Relatório</a>
         {% endif %}
       </nav>
+      <div class="brand">Casa Organizada</div>
       <div class="topbar-right">
         <span class="user-name">{{ session.get('user_nome') }}</span>
         <form method="post" action="{{ url_for('logout') }}" class="inline-form">
@@ -28,6 +28,8 @@
           <button type="submit" class="btn btn-secondary">Sair</button>
         </form>
       </div>
+      {% else %}
+      <div class="brand brand-centered">Casa Organizada</div>
       {% endif %}
     </div>
   </header>
