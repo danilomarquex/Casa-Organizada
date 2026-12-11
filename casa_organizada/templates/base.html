@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Casa Organizada</title>
+  <title>Registro de Dizimistas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
         <a href="{{ url_for('relatorio') }}">Relatório</a>
         {% endif %}
       </nav>
-      <div class="brand">Casa Organizada</div>
+      <div class="brand">Registro de Dizimistas</div>
       <div class="topbar-right">
         <span class="user-name">{{ session.get('user_nome') }}</span>
         <form method="post" action="{{ url_for('logout') }}" class="inline-form">
@@ -29,7 +29,7 @@
         </form>
       </div>
       {% else %}
-      <div class="brand brand-centered">Casa Organizada</div>
+      <div class="brand brand-centered">Registro de Dizimistas</div>
       {% endif %}
     </div>
   </header>
@@ -49,7 +49,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      Sistema Casa Organizada — uso comunitário
+      Sistema de Registro de Dizimistas — uso comunitário
     </div>
   </footer>
 </body>
