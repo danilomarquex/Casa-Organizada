@@ -1,0 +1,18 @@
+Olá! Segue o documento de apresentação do sistema de registro de dizimistas.
+
+Resumo:
+- O sistema organiza as fichas de papel dos dizimistas e o registro mensal das contribuições (Jan–Dez e 13º).
+- Mantém login com dois perfis: coordenador e voluntário.
+- Tem busca, histórico por dizimista, painel e relatório mensal (relatório apenas para coordenador).
+- Roda localmente, e os dados ficam na instituição.
+
+Pedimos que a coordenação avalie e dê feedback antes da finalização. Também pedimos autorização para uso do nome da comunidade. Esta entrega é uma demonstração, não será lançada, e usa somente dados fictícios; nenhuma ficha real é exibida.
+
+Perguntas para o feedback:
+1. Os campos da ficha estão completos?
+2. A grade mensal atende ao modo como vocês anotam?
+3. Quem deve poder editar fichas e ver o relatório?
+4. Há algo que não deve ser registrado?
+5. As telas estão claras para pessoas com pouca experiência digital?
+
+Obrigado!

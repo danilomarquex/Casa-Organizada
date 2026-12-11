@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Registro de Dizimistas — Apresentação para a Coordenação</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1F2933; background: #fff; margin: 0;
+    font-size: 12.5px; line-height: 1.55;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.3px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; color: #1F6F5C; border-bottom: 1px solid #D5D9DD; padding-bottom: 4px; }
+  h3 { font-size: 13px; margin: 14px 0 4px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  .header { border-left: 5px solid #1F6F5C; padding-left: 12px; margin-bottom: 6px; }
+  .sub { color: #52606D; font-size: 12px; }
+  .card { border: 1px solid #D5D9DD; border-radius: 8px; padding: 12px 14px; margin: 10px 0; background: #F9F8F5; }
+  .card-white { background: #fff; }
+  .tag { display: inline-block; background: #E6F2EE; color: #0F3D32; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 600; margin: 2px 4px 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+  th, td { border: 1px solid #D5D9DD; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #F2F4F5; font-weight: 600; }
+  .check { list-style: none; margin-left: 0; }
+  .check li::before { content: "☐ "; font-size: 14px; }
+  .foot { margin-top: 24px; border-top: 1px solid #D5D9DD; padding-top: 8px; color: #52606D; font-size: 11px; }
+  .nobreak { page-break-inside: avoid; }
+  .small { font-size: 11.5px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .shot { border: 1px solid #D5D9DD; border-radius: 8px; padding: 6px; background: #fff; page-break-inside: avoid; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .shot figcaption { font-size: 10.5px; color: #52606D; margin-top: 4px; text-align: center; }
+  .shot-wide { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Registro de Dizimistas</h1>
+  <div class="sub">Apresentação para a coordenação da comunidade · demonstração, feedback e autorização do nome</div>
+</div>
+
+<h2>1. Objetivo deste documento</h2>
+<p>Apresentar a proposta de um sistema simples para organizar o registro de dizimistas e contribuições, hoje feito em fichas de papel. Pedimos:</p>
+<ul>
+  <li>a avaliação da coordenação sobre a proposta;</li>
+  <li>sugestões e correções antes da finalização;</li>
+  <li>autorização para uso do nome da comunidade.</li>
+</ul>
+<p class="small">Esta entrega é uma <strong>demonstração</strong> do sistema, com dados fictícios. Ela não será lançada nem usará dados reais de dizimistas.</p>
+
+<h2>2. O que ouvimos no contato inicial</h2>
+<div class="card">
+  <p>Em conversa com um representante da instituição, entendemos que:</p>
+  <ul>
+    <li>as doações são poucas e informais, sem registro sistemático;</li>
+    <li>o que existe de fato é o registro dos dizimistas em <strong>fichas padronizadas de papel</strong>;</li>
+    <li>duas pessoas cuidam dessas fichas, o que dificulta busca, conferência e relatórios.</li>
+  </ul>
+  <p class="small">Por isso, o foco do sistema mudou: em vez de “famílias atendidas e doações”, ele organiza <strong>dizimistas e contribuições</strong>.</p>
+</div>
+
+<h2>3. O que o sistema faz</h2>
+<table>
+  <tr><th style="width:38%">Recurso</th><th>Descrição</th></tr>
+  <tr><td>Login e perfis</td><td>Acesso por e-mail e senha. Perfil <strong>coordenador</strong> (acesso total) e <strong>voluntário</strong> (cadastra e registra, mas não edita fichas nem abre o relatório).</td></tr>
+  <tr><td>Cadastro de dizimistas</td><td>Ficha com número, nome, nascimento, endereço, bairro, área/comunidade, fone, profissão, situação (ativo/inativo), estado civil, no religioso, casamento, esposo(a), pastoral e observações.</td></tr>
+  <tr><td>Busca</td><td>Localização rápida pelo nome.</td></tr>
+  <tr><td>Contribuições</td><td>Registro por ano e mês (Jan–Dez e 13º), com valor e observações.</td></tr>
+  <tr><td>Histórico</td><td>Grade anual da ficha, mês a mês, com quem registrou.</td></tr>
+  <tr><td>Painel</td><td>Totais de dizimistas e contribuições do ano.</td></tr>
+  <tr><td>Relatório mensal</td><td>Somente coordenador: total do mês, dizimistas com contribuição e resumo por mês do ano.</td></tr>
+</table>
+
+<h2>4. Da ficha de papel para a tela</h2>
+<div class="card card-white nobreak">
+  <p><strong>Frente da ficha</strong> → tela de cadastro do dizimista (dados pessoais e de contato).</p>
+  <p><strong>Verso da ficha</strong> (grade de meses e anos) → tela de histórico, com a grade anual e o registro de cada mês.</p>
+</div>
+
+<h2>5. Telas do sistema</h2>
+<p class="small">Capturas feitas com dados fictícios de demonstração.</p>
+
+<div class="shots">
+  <figure class="shot shot-wide">
+    <img src="telas/painel.jpeg" alt="Tela do painel">
+    <figcaption>Painel: totais de dizimistas e contribuições do ano.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="telas/dizimistas.jpeg" alt="Lista de dizimistas">
+    <figcaption>Lista com busca, histórico e registro de contribuição.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="telas/cadastro.jpeg" alt="Cadastro de dizimista">
+    <figcaption>Cadastro com os campos da ficha do dizimista.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="telas/historico.jpeg" alt="Histórico do dizimista">
+    <figcaption>Histórico: dados da ficha e grade mensal do ano.</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="telas/contribuicao.jpeg" alt="Registro de contribuição">
+    <figcaption>Registro de contribuição por ano e mês.</figcaption>
+  </figure>
+  <figure class="shot shot-wide">
+    <img src="telas/relatorio.jpeg" alt="Relatório mensal">
+    <figcaption>Relatório mensal (acesso restrito ao coordenador).</figcaption>
+  </figure>
+</div>
+
+<h2>6. Segurança e privacidade</h2>
+<ul>
+  <li>Os dados são informações pessoais e financeiras = <strong>dados sensíveis</strong>. Serão tratados conforme a LGPD.</li>
+  <li>Acesso apenas com login; senhas são armazenadas protegidas (nunca em texto puro).</li>
+  <li>Cada perfil vê apenas o que precisa: voluntário não edita fichas e não acessa o relatório.</li>
+  <li>O sistema roda <strong>localmente</strong> (no computador da instituição), sem exigir internet.</li>
+  <li>Na demonstração usamos <strong>somente dados fictícios</strong>; nenhuma ficha real é usada ou exibida.</li>
+</ul>
+
+<h2>7. O que pedimos à coordenação</h2>
+<div class="card nobreak">
+  <h3>Autorização</h3>
+  <ul class="check">
+    <li>Autorizo o uso do nome da comunidade na demonstração do sistema.</li>
+    <li>Estou ciente de que esta versão é uma demonstração, não será lançada e usa apenas dados fictícios.</li>
+    <li>Se a instituição decidir usar o sistema no futuro, indico quem serão os responsáveis pelo acesso (coordenador e voluntários).</li>
+  </ul>
+  <h3>Feedback</h3>
+  <ul>
+    <li>Os campos da ficha estão completos? Falta algo importante?</li>
+    <li>A grade mensal (Jan–Dez e 13º) atende ao modo como as contribuições são anotadas?</li>
+    <li>Quem deve poder editar fichas e ver o relatório?</li>
+    <li>Há alguma informação que <strong>não</strong> deve ser registrada?</li>
+    <li>O texto e as telas estão claros para pessoas com pouca experiência digital?</li>
+  </ul>
+</div>
+
+<h2>8. Próximos passos</h2>
+<ul>
+  <li>Ajustar a demonstração conforme o feedback da coordenação.</li>
+  <li>Entregar a versão de demonstração, sem lançamento em produção.</li>
+  <li>Caso a instituição decida adotar o sistema no futuro, definir usuários, permissões e responsáveis.</li>
+  <li>Caso haja adoção futura, revisar segurança e backup dos dados.</li>
+</ul>
+
+<div class="foot">
+  Documento preparado para apresentação à coordenação. Versão de demonstração, com dados fictícios; não será lançada.
+  Não são exibidos dados reais de pessoas, em respeito à privacidade e à LGPD.
+</div>
+
+</body>
+</html>
