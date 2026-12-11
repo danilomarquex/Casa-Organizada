@@ -5,9 +5,7 @@
     <h1 class="page-title">Famílias</h1>
     <p class="page-subtitle">Liste, busque e acesse o histórico de atendimentos.</p>
   </div>
-  {% if session.get('perfil') == 'coordenador' %}
   <a class="btn btn-primary" href="{{ url_for('familia_nova') }}">Cadastrar família</a>
-  {% endif %}
 </div>
 
 <form method="get" action="{{ url_for('familias') }}" class="search-bar">
