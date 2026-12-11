@@ -10,3 +10,5 @@ venv/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+# Material de entrega da disciplina (fora do repositório)
+entrega_etapa2/
