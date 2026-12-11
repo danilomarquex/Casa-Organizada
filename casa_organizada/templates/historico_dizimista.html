@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Histórico de contribuições</h1>
+    <p class="page-subtitle">Dizimista: <strong>{{ dizimista['nome'] }}</strong> — Ficha {{ dizimista['ficha_numero'] or '-' }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('contribuicao_nova', did=dizimista['id']) }}">Registrar contribuição</a>
+</div>
+
+<form method="get" action="{{ url_for('historico_dizimista', did=dizimista['id']) }}" class="search-bar">
+  <div class="field field-inline">
+    <label for="ano">Ano</label>
+    <select id="ano" name="ano">
+      {% for a in anos_disponiveis %}
+      <option value="{{ a }}" {% if a == ano %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="search-actions">
+    <button type="submit" class="btn btn-secondary">Filtrar</button>
+  </div>
+</form>
+
+<div class="card">
+  <h2 class="section-title">Ficha do dizimista</h2>
+  <div class="grid-fields">
+    <div><strong>Nome:</strong> {{ dizimista['nome'] }}</div>
+    <div><strong>Nasc.:</strong> {{ dizimista['nascimento'] or '-' }}</div>
+    <div><strong>Endereço:</strong> {{ dizimista['endereco'] or '-' }} {{ dizimista['numero'] or '' }}</div>
+    <div><strong>Bairro:</strong> {{ dizimista['bairro'] or '-' }}</div>
+    <div><strong>Área/Comunidade:</strong> {{ dizimista['area_comunidade'] or '-' }}</div>
+    <div><strong>Fone:</strong> {{ dizimista['contato'] or '-' }}</div>
+    <div><strong>Profissão:</strong> {{ dizimista['profissao'] or '-' }}</div>
+    <div><strong>Ativo/Inativo:</strong> {{ dizimista['ativo'] or '-' }}</div>
+    <div><strong>Estado civil:</strong> {{ dizimista['estado_civil'] or '-' }}</div>
+    <div><strong>No religioso:</strong> {{ dizimista['no_religioso'] or '-' }}</div>
+    <div><strong>Data casamento:</strong> {{ dizimista['data_casamento'] or '-' }}</div>
+    <div><strong>Nome do(a) esposo(a):</strong> {{ dizimista['nome_esposo'] or '-' }}</div>
+    <div><strong>Nasc. esposo(a):</strong> {{ dizimista['nascimento_esposo'] or '-' }}</div>
+    <div><strong>Participa de pastoral:</strong> {{ dizimista['participa_pastoral'] or '-' }}</div>
+    <div class="field-wide"><strong>Observações:</strong> {{ dizimista['observacoes'] or '-' }}</div>
+  </div>
+</div>
+
+<h2 class="section-title">Grade de contribuições — {{ ano }}</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Mês</th>
+        <th>Valor</th>
+        <th>Observações</th>
+        <th>Registrado por</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for mes in range(1, 14) %}
+      {% set c = grade[mes] if mes in grade else None %}
+      <tr>
+        <td>{{ meses[mes-1] }}</td>
+        <td>{{ c['valor'] if c and c['valor'] else '-' }}</td>
+        <td>{{ c['observacoes'] if c and c['observacoes'] else '-' }}</td>
+        <td>{{ c['usuario_nome'] if c else '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="section-actions">
+  <a class="btn btn-secondary" href="{{ url_for('dizimistas') }}">Voltar para dizimistas</a>
+</div>
+{% endblock %}

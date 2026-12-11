@@ -15,37 +15,35 @@
 
 <div class="grid-cards">
   <div class="card stat-card">
-    <div class="stat-label">Total de atendimentos</div>
-    <div class="stat-value">{{ total_atend }}</div>
+    <div class="stat-label">Total de contribuições</div>
+    <div class="stat-value">{{ total_contrib }}</div>
   </div>
   <div class="card stat-card">
-    <div class="stat-label">Famílias atendidas</div>
-    <div class="stat-value">{{ familias_atend }}</div>
+    <div class="stat-label">Dizimistas com contribuição</div>
+    <div class="stat-value">{{ dizimistas_registrados }}</div>
   </div>
 </div>
 
-<h2 class="section-title">Quantidade por tipo</h2>
+<h2 class="section-title">Contribuições do ano por mês</h2>
 <div class="table-wrap">
   <table class="table">
     <thead>
       <tr>
-        <th>Tipo</th>
+        <th>Mês</th>
         <th>Registros</th>
-        <th>Quantidade total</th>
       </tr>
     </thead>
     <tbody>
-      {% if por_tipo and por_tipo|length > 0 %}
-        {% for p in por_tipo %}
+      {% if por_mes and por_mes|length > 0 %}
+        {% for p in por_mes %}
         <tr>
-          <td>{{ p['tipo'] }}</td>
+          <td>{{ meses[p['mes']-1] }}</td>
           <td>{{ p['c'] }}</td>
-          <td>{{ p['qtd'] or 0 }}</td>
         </tr>
         {% endfor %}
       {% else %}
         <tr>
-          <td colspan="3" class="empty-row">Nenhum atendimento neste mês.</td>
+          <td colspan="2" class="empty-row">Nenhuma contribuição neste ano.</td>
         </tr>
       {% endif %}
     </tbody>

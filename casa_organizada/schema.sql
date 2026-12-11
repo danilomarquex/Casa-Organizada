@@ -7,30 +7,42 @@ CREATE TABLE IF NOT EXISTS usuarios (
     criado_em TEXT DEFAULT (datetime('now'))
 );
 
-CREATE TABLE IF NOT EXISTS familias (
+CREATE TABLE IF NOT EXISTS dizimistas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    responsavel TEXT NOT NULL,
-    contato TEXT,
+    ficha_numero TEXT,
+    nome TEXT NOT NULL,
+    nascimento TEXT,
+    endereco TEXT,
+    numero TEXT,
     bairro TEXT,
-    num_membros INTEGER NOT NULL DEFAULT 1 CHECK (num_membros >= 1),
+    area_comunidade TEXT,
+    contato TEXT,
+    profissao TEXT,
+    ativo TEXT CHECK (ativo IN ('Ativo', 'Inativo')),
+    estado_civil TEXT CHECK (estado_civil IN ('Solteiro(a)', 'Casado(a)', 'Outro')),
+    no_religioso TEXT CHECK (no_religioso IN ('Sim', 'Não')),
+    data_casamento TEXT,
+    nome_esposo TEXT,
+    nascimento_esposo TEXT,
+    participa_pastoral TEXT CHECK (participa_pastoral IN ('Sim', 'Não')),
     observacoes TEXT,
     criado_em TEXT DEFAULT (datetime('now'))
 );
 
-CREATE INDEX IF NOT EXISTS idx_familias_responsavel ON familias(responsavel);
+CREATE INDEX IF NOT EXISTS idx_dizimistas_nome ON dizimistas(nome);
 
-CREATE TABLE IF NOT EXISTS atendimentos (
+CREATE TABLE IF NOT EXISTS contribuicoes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    familia_id INTEGER NOT NULL,
+    dizimista_id INTEGER NOT NULL,
     usuario_id INTEGER NOT NULL,
-    data TEXT NOT NULL,
-    tipo TEXT NOT NULL,
-    itens TEXT,
-    quantidade INTEGER NOT NULL DEFAULT 1 CHECK (quantidade >= 1),
+    ano INTEGER NOT NULL,
+    mes INTEGER NOT NULL CHECK (mes BETWEEN 1 AND 13),
+    valor TEXT,
+    observacoes TEXT,
     criado_em TEXT DEFAULT (datetime('now')),
-    FOREIGN KEY (familia_id) REFERENCES familias(id) ON DELETE CASCADE,
+    FOREIGN KEY (dizimista_id) REFERENCES dizimistas(id) ON DELETE CASCADE,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_atendimentos_familia_id ON atendimentos(familia_id);
-CREATE INDEX IF NOT EXISTS idx_atendimentos_data ON atendimentos(data);
+CREATE INDEX IF NOT EXISTS idx_contribuicoes_dizimista_id ON contribuicoes(dizimista_id);
+CREATE INDEX IF NOT EXISTS idx_contribuicoes_ano_mes ON contribuicoes(ano, mes);

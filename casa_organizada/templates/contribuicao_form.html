@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Registrar contribuição</h1>
+<p class="page-subtitle">Dizimista: <strong>{{ dizimista['nome'] }}</strong></p>
+
+<div class="card form-card">
+  <form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% set f = form if form else None %}
+    <div class="field">
+      <label for="ano">Ano *</label>
+      {% if anos %}
+      <select id="ano" name="ano" required>
+        {% for a in anos %}
+        <option value="{{ a }}">{{ a }}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      <input id="ano" name="ano" type="number" min="1900" max="2100" required value="{{ f['ano'] if f else '' }}">
+      {% endif %}
+    </div>
+    <div class="field">
+      <label for="mes">Mês *</label>
+      {% if form %}
+      <select id="mes" name="mes" required>
+        {% for m in range(1, 14) %}
+        <option value="{{ m }}" {% if f and f['mes']|string == m|string %}selected{% endif %}>{{ meses[m-1] }}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      <select id="mes" name="mes" required>
+        {% for m in range(1, 14) %}
+        <option value="{{ m }}">{{ meses[m-1] }}</option>
+        {% endfor %}
+      </select>
+      {% endif %}
+    </div>
+    <div class="field">
+      <label for="valor">Valor</label>
+      <input id="valor" name="valor" type="text" value="{{ f['valor'] if f else '' }}" placeholder="Ex.: R$ 50,00">
+    </div>
+    <div class="field">
+      <label for="observacoes">Observações</label>
+      <input id="observacoes" name="observacoes" type="text" value="{{ f['observacoes'] if f else '' }}">
+    </div>
+    <div class="actions-row">
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a class="btn btn-secondary" href="{{ url_for('historico_dizimista', did=dizimista['id']) }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

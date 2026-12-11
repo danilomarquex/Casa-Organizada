@@ -1,6 +1,9 @@
-# Casa Organizada
+# Sistema de Registro de Dizimistas
 
-Sistema web responsivo para a Comunidade Medianeira de Todas as graças cadastrarem famílias atendidas e registrarem doações/atendimentos. Desenvolvido com **Python 3 + Flask + SQLite (sqlite3) + Jinja2 + CSS puro**.
+Sistema web para cadastro de dizimistas e registro mensal de contribuições, com login, perfis (coordenador e voluntário) e relatórios. Desenvolvido com **Python 3 + Flask + SQLite (sqlite3) + Jinja2 + CSS puro**.
+
+## Contexto e mudança de escopo
+Este projeto começou como uma proposta de controle de famílias atendidas e doações. Após conversa com um representante da instituição, o diagnóstico foi ajustado: a necessidade real é organizar o cadastro de dizimistas e o registro mensal de contribuições. O sistema foi adaptado para esse novo escopo, mantendo autenticação, perfis, busca, histórico e relatórios. Por precaução e respeito à LGPD, o repositório não identifica a instituição nem utiliza dados reais.
 
 ## Requisitos
 - Python 3.x
@@ -20,33 +23,21 @@ Acesse: http://127.0.0.1:5000
 
 Na primeira execução, o banco `casa_organizada.db` é criado automaticamente (a partir de `schema.sql`) e populado com dados fictícios (seed).
 
-### Variável de ambiente (opcional)
-- `SECRET_KEY`: chave secreta do Flask. Se não definida, usa um valor padrão apenas para desenvolvimento.
-
-Exemplo (PowerShell):
-```powershell
-$env:SECRET_KEY="uma-chave-segura"; python app.py
-```
-
 ## Usuários fictícios de teste
 - Coordenador: `coordenador@casaorganizada.org` / `123456`
 - Voluntário: `voluntario@casaorganizada.org` / `123456`
 
-## Funcionalidades
-- Login e logout (rotas protegidas)
-- Perfis: **coordenador** e **voluntário**
-- Famílias: cadastrar, listar, buscar por responsável, editar (somente coordenador)
-- Atendimentos vinculados à família e ao usuário logado; histórico por família (mais recente primeiro)
-- Painel com total de famílias e atendimentos do mês
-- Relatório mensal (somente coordenador): total de atendimentos, famílias atendidas e quantidade por tipo
+## Estrutura
+- Ficha do dizimista: número da ficha, nome, nascimento, endereço/nº, bairro, área/comunidade, fone, profissão, ativo/inativo, estado civil, no religioso, data de casamento, nome/nascimento do esposo(a), participa de pastoral e observações.
+- Contribuições: registradas por ano e mês (Jan–Dez e 13º), com valor e observações; a tela de histórico mostra a grade anual.
 
-## Testes (pytest)
+## Observações importantes
+- **Dados fictícios**: todos os registros de teste são fictícios. Não utilize dados reais de terceiros sem autorização.
+- **LGPD**: informações pessoais e financeiras são sensíveis. Mantenha o uso restrito e responsável.
+- Não há identificação de instituição/comunidade neste repositório por precaução.
+
+## Testes
 ```bash
 cd casa_organizada
 pytest
 ```
-
-## Observações
-- Dados de teste são fictícios.
-- Consultas SQL são parametrizadas.
-- Formulários POST usam token CSRF simples armazenado na sessão.

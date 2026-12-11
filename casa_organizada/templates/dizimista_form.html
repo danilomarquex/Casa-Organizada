@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ acao }} dizimista</h1>
+<p class="page-subtitle">Ficha do dizimista. Campos com * são obrigatórios.</p>
+
+<div class="card form-card">
+  <form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% set f = form if form else dizimista %}
+    <div class="grid-fields">
+      <div class="field">
+        <label for="ficha_numero">Ficha nº</label>
+        <input id="ficha_numero" name="ficha_numero" type="text" value="{{ f['ficha_numero'] if f and f['ficha_numero'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="nome">Nome *</label>
+        <input id="nome" name="nome" type="text" required value="{{ f['nome'] if f and f['nome'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="nascimento">Nascimento</label>
+        <input id="nascimento" name="nascimento" type="date" value="{{ f['nascimento'] if f and f['nascimento'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="contato">Fone</label>
+        <input id="contato" name="contato" type="text" value="{{ f['contato'] if f and f['contato'] is not none else '' }}">
+      </div>
+      <div class="field field-wide">
+        <label for="endereco">Endereço</label>
+        <input id="endereco" name="endereco" type="text" value="{{ f['endereco'] if f and f['endereco'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="numero">Nº</label>
+        <input id="numero" name="numero" type="text" value="{{ f['numero'] if f and f['numero'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="bairro">Bairro</label>
+        <input id="bairro" name="bairro" type="text" value="{{ f['bairro'] if f and f['bairro'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="area_comunidade">Área/Comunidade</label>
+        <input id="area_comunidade" name="area_comunidade" type="text" value="{{ f['area_comunidade'] if f and f['area_comunidade'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="profissao">Profissão</label>
+        <input id="profissao" name="profissao" type="text" value="{{ f['profissao'] if f and f['profissao'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="ativo">Ativo/Inativo</label>
+        <select id="ativo" name="ativo">
+          <option value="">—</option>
+          {% for o in ativo_inativo %}
+          <option value="{{ o }}" {% if f and f['ativo'] == o %}selected{% endif %}>{{ o }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="estado_civil">Estado civil</label>
+        <select id="estado_civil" name="estado_civil">
+          <option value="">—</option>
+          {% for o in estados_civis %}
+          <option value="{{ o }}" {% if f and f['estado_civil'] == o %}selected{% endif %}>{{ o }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="no_religioso">No religioso?</label>
+        <select id="no_religioso" name="no_religioso">
+          <option value="">—</option>
+          {% for o in sim_nao %}
+          <option value="{{ o }}" {% if f and f['no_religioso'] == o %}selected{% endif %}>{{ o }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="data_casamento">Data casamento</label>
+        <input id="data_casamento" name="data_casamento" type="date" value="{{ f['data_casamento'] if f and f['data_casamento'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="nome_esposo">Nome do(a) esposo(a)</label>
+        <input id="nome_esposo" name="nome_esposo" type="text" value="{{ f['nome_esposo'] if f and f['nome_esposo'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="nascimento_esposo">Nasc. esposo(a)</label>
+        <input id="nascimento_esposo" name="nascimento_esposo" type="date" value="{{ f['nascimento_esposo'] if f and f['nascimento_esposo'] is not none else '' }}">
+      </div>
+      <div class="field">
+        <label for="participa_pastoral">Participa de pastoral?</label>
+        <select id="participa_pastoral" name="participa_pastoral">
+          <option value="">—</option>
+          {% for o in sim_nao %}
+          <option value="{{ o }}" {% if f and f['participa_pastoral'] == o %}selected{% endif %}>{{ o }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field field-wide">
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" name="observacoes" rows="4">{{ f['observacoes'] if f and f['observacoes'] is not none else '' }}</textarea>
+      </div>
+    </div>
+    <div class="actions-row">
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a class="btn btn-secondary" href="{{ url_for('dizimistas') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dizimistas</h1>
+    <p class="page-subtitle">Liste, busque e registre contribuições.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('dizimista_novo') }}">Cadastrar dizimista</a>
+</div>
+
+<form method="get" action="{{ url_for('dizimistas') }}" class="search-bar">
+  <div class="field field-inline">
+    <label for="q">Buscar por nome</label>
+    <input id="q" name="q" type="text" value="{{ q }}" placeholder="Digite o nome do dizimista">
+  </div>
+  <div class="search-actions">
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+    <a class="btn btn-link" href="{{ url_for('dizimistas') }}">Limpar</a>
+  </div>
+</form>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Ficha</th>
+        <th>Nome</th>
+        <th>Área/Comunidade</th>
+        <th>Bairro</th>
+        <th>Fone</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if dizimistas and dizimistas|length > 0 %}
+        {% for d in dizimistas %}
+        <tr>
+          <td>{{ d['ficha_numero'] or '-' }}</td>
+          <td>{{ d['nome'] }}</td>
+          <td>{{ d['area_comunidade'] or '-' }}</td>
+          <td>{{ d['bairro'] or '-' }}</td>
+          <td>{{ d['contato'] or '-' }}</td>
+          <td>{{ d['ativo'] or '-' }}</td>
+          <td class="actions-cell">
+            <a class="btn btn-small btn-secondary" href="{{ url_for('historico_dizimista', did=d['id']) }}">Histórico</a>
+            <a class="btn btn-small btn-secondary" href="{{ url_for('contribuicao_nova', did=d['id']) }}">Registrar contribuição</a>
+            {% if session.get('perfil') == 'coordenador' %}
+            <a class="btn btn-small btn-secondary" href="{{ url_for('dizimista_editar', did=d['id']) }}">Editar</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="7" class="empty-row">Nenhum dizimista encontrado.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

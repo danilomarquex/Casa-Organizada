@@ -207,6 +207,20 @@ body {
   flex: 1 1 240px;
 }
 
+.grid-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 16px;
+}
+
+.grid-fields > div {
+  font-size: 14px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
 .actions,
 .actions-row {
   margin-top: 8px;

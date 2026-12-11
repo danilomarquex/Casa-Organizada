@@ -56,7 +56,7 @@ def test_login_invalido(client):
     assert b'E-mail ou senha inv' in rv.data or b'inv' in rv.data
 
 
-def get_csrf(client, path='/familias/nova'):
+def get_csrf(client, path='/dizimistas/novo'):
     rv = client.get(path)
     html = rv.data.decode('utf-8')
     token = None
@@ -67,77 +67,82 @@ def get_csrf(client, path='/familias/nova'):
     return token
 
 
-def test_cadastro_familia_campo_vazio(client):
+def test_cadastro_dizimista_campo_vazio(client):
     login(client, 'coordenador@casaorganizada.org', '123456')
-    token = get_csrf(client, '/familias/nova')
-    rv = client.post('/familias/nova', data={
+    token = get_csrf(client, '/dizimistas/novo')
+    rv = client.post('/dizimistas/novo', data={
         'csrf_token': token,
-        'responsavel': '',
-        'contato': '',
+        'nome': '',
+        'endereco': '',
         'bairro': '',
-        'num_membros': '1',
+        'contato': '',
         'observacoes': ''
     }, follow_redirects=True)
     assert rv.status_code == 200
-    assert b'Informe o nome do respons' in rv.data or b'respons' in rv.data.lower()
+    assert b'Informe o nome' in rv.data
 
 
-def test_busca_familias(client):
+def test_busca_dizimistas(client):
     login(client, 'coordenador@casaorganizada.org', '123456')
-    rv = client.get('/familias?q=Maria', follow_redirects=True)
+    rv = client.get('/dizimistas?q=Maria', follow_redirects=True)
     assert rv.status_code == 200
-    assert b'Maria Silva' in rv.data
+    assert b'Maria' in rv.data
 
 
-def test_edicao_familia(client):
+def test_edicao_dizimista(client):
     login(client, 'coordenador@casaorganizada.org', '123456')
-    token = get_csrf(client, '/familias/1/editar')
-    rv = client.post('/familias/1/editar', data={
+    token = get_csrf(client, '/dizimistas/1/editar')
+    rv = client.post('/dizimistas/1/editar', data={
         'csrf_token': token,
-        'responsavel': 'Maria Silva Editada',
-        'contato': '(83) 99999-0001',
+        'nome': 'Maria da Silva Editada',
+        'endereco': 'Rua das Flores',
+        'numero': '123',
         'bairro': 'Centro',
-        'num_membros': '4',
+        'contato': '(83) 99999-0001',
+        'ativo': 'Ativo',
+        'estado_civil': 'Casado(a)',
+        'no_religioso': 'Não',
+        'participa_pastoral': 'Sim',
         'observacoes': 'ok'
     }, follow_redirects=True)
     assert rv.status_code == 200
-    assert b'Maria Silva Editada' in rv.data
+    assert b'Maria da Silva Editada' in rv.data
 
 
-def test_registro_atendimento(client):
+def test_registro_contribuicao(client):
     login(client, 'voluntario@casaorganizada.org', '123456')
-    token = get_csrf(client, '/familias/1/atendimentos/novo')
-    rv = client.post('/familias/1/atendimentos/novo', data={
+    token = get_csrf(client, '/dizimistas/1/contribuicoes/nova')
+    rv = client.post('/dizimistas/1/contribuicoes/nova', data={
         'csrf_token': token,
-        'data': '2026-12-07',
-        'tipo': 'Cesta básica',
-        'itens': 'Arroz, feijão',
-        'quantidade': '1'
-    }, follow_redirects=True)
-    assert rv.status_code == 200
-    assert b'Cesta' in rv.data
-
-
-def test_historico_familia(client):
-    login(client, 'coordenador@casaorganizada.org', '123456')
-    rv = client.get('/familias/1/historico', follow_redirects=True)
-    assert rv.status_code == 200
-    assert b'Hist' in rv.data  # Historico
-
-
-def test_voluntario_pode_cadastrar_familia(client):
-    login(client, 'voluntario@casaorganizada.org', '123456')
-    token = get_csrf(client, '/familias/nova')
-    rv = client.post('/familias/nova', data={
-        'csrf_token': token,
-        'responsavel': 'Familia Voluntario',
-        'contato': '',
-        'bairro': 'Teste',
-        'num_membros': '2',
+        'ano': '2026',
+        'mes': '4',
+        'valor': 'R$ 10,00',
         'observacoes': ''
     }, follow_redirects=True)
     assert rv.status_code == 200
-    assert 'Familia Voluntario'.encode('utf-8') in rv.data
+    assert b'10' in rv.data
+
+
+def test_historico_dizimista(client):
+    login(client, 'coordenador@casaorganizada.org', '123456')
+    rv = client.get('/dizimistas/1/historico', follow_redirects=True)
+    assert rv.status_code == 200
+    assert b'Hist' in rv.data
+
+
+def test_voluntario_pode_cadastrar_dizimista(client):
+    login(client, 'voluntario@casaorganizada.org', '123456')
+    token = get_csrf(client, '/dizimistas/novo')
+    rv = client.post('/dizimistas/novo', data={
+        'csrf_token': token,
+        'nome': 'Dizimista Voluntario',
+        'endereco': '',
+        'bairro': '',
+        'contato': '',
+        'observacoes': ''
+    }, follow_redirects=True)
+    assert rv.status_code == 200
+    assert 'Dizimista Voluntario'.encode('utf-8') in rv.data
 
 
 def test_voluntario_nao_acessa_relatorio_403(client):
